@@ -25,6 +25,12 @@ body {
     flex-direction: column;
 }
 
+main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
 /* Navbar */
 .navbar {
     background-color: var(--primary-color);
@@ -172,7 +178,7 @@ body {
     border-top: 1px solid rgba(0, 0, 0, 0.08);
 }
 
-.staff-details h3 {
+.staff-details h2 {
     margin-bottom: 0.5rem;
     font-size: 1.2rem;
     color: var(--dark-teal);
@@ -500,6 +506,7 @@ body {
 }
 
 .client-main-logo {
+    width: auto;
     max-width: 100%;
     height: auto;
     max-height: 180px;
@@ -617,7 +624,7 @@ body {
     text-align: left;
 }
 
-.contact-left-col h2 {
+.contact-left-col h1 {
     font-size: 2.5rem;
     font-weight: 300;
     margin-bottom: 3rem;
@@ -714,6 +721,11 @@ body {
     height: 100%;
     flex: 1;
     filter: invert(90%) hue-rotate(180deg) brightness(80%) contrast(90%);
+}
+
+.map-container iframe {
+    border: 0;
+    min-height: 400px;
 }
 
 @media (max-width: 1000px) {

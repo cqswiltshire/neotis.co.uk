@@ -1,42 +1,31 @@
-# Neotis Website
+# Neotis Ltd Website
 
-A simple static website showcasing text and images.
+Static website for **Neotis Ltd** (`https://neotis.co.uk/`), an IT and business change consultancy based in Bradford-on-Avon, Wiltshire.
 
 ## Project Structure
 
-- `index.html` - Home page
-- `about.html` - About page
-- `css/style.css` - Styling for the website
-- `images/` - Directory for image assets
+- `index.html` – Home page
+- `about.html` – Team overview
+- `about-chris.html` – Profile for Chris Wiltshire
+- `clients.html` – Clients and testimonials
+- `contact.html` – Contact details, enquiry form, and map
+- `css/style.css` – Shared stylesheet
+- `js/site.js` – Shared client-side script (footer year and contact form)
+- `images/` – Optimized image assets and PNG favicon
+- `_headers` – Netlify HTTP security headers (CSP, X-Frame-Options, Referrer-Policy, X-Content-Type-Options)
+- `favicon.ico`, `robots.txt`, `sitemap.xml` – Site metadata and crawler files
 
-## Features
+## Local Preview
 
-- Responsive design (works on desktop, tablet, and mobile)
-- Navigation bar with links to different pages
-- Hero section with call-to-action button
-- Feature showcase grid
-- Clean, modern styling
+Open `index.html` directly in a browser, or run a local static server from the repository root:
 
-## Quick Start
+```bash
+python3 -m http.server 8000
+```
 
-1. Open `index.html` in your browser to view the website
-2. Add your images to the `images/` folder
-3. Replace placeholder content with your own text
+## Colour Palette
 
-## Customization
-
-- Edit `index.html` and `about.html` to change page content
-- Modify `css/style.css` to customize colors and styling
-- Add new pages by creating new `.html` files and adding links to the navigation
-
-## Color Scheme
-
-- Primary Color: #0066cc (Blue)
-- Secondary Color: #f0f0f0 (Light Gray)
-- Text Color: #333 (Dark Gray)
-
-## Notes
-
-- Replace image placeholders (`images/feature1.jpg`, etc.) with your own images
-- Update contact information in the footer
-- Test responsiveness by resizing your browser or using mobile device emulation
+- Primary Teal: `#5a9da8`
+- Dark Teal: `#1b3d42`
+- Body Text: `#333333`
+- Light Grey: `#f5f5f5`

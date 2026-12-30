@@ -4,84 +4,73 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Neotis Ltd - Contact</title>
+    <title>Contact Neotis Ltd - Bradford-on-Avon</title>
+    <meta name="description" content="Contact Neotis Ltd in Bradford-on-Avon, Wiltshire for business change, project, programme and IT portfolio management enquiries.">
+    <link rel="canonical" href="https://neotis.co.uk/contact">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://neotis.co.uk/contact">
+    <meta property="og:title" content="Contact Neotis Ltd - Bradford-on-Avon">
+    <meta property="og:description" content="Contact Neotis Ltd in Bradford-on-Avon, Wiltshire for business change, project, programme and IT portfolio management enquiries.">
+    <meta property="og:image" content="https://neotis.co.uk/images/handshake.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" type="image/png" sizes="96x96" href="images/favicon.png">
+    <link rel="icon" href="favicon.ico" sizes="32x32 48x48">
     <link rel="stylesheet" href="css/style.css">
 </head>
 
 <body class="contact-page-body">
     <nav class="navbar">
         <div class="nav-container">
-            <a href="index.html"><img src="images/otis.gif" alt="Neotis" class="logo-image"></a>
+            <a href="index.html"><img src="images/otis.gif" alt="Neotis" class="logo-image" width="539" height="632"></a>
             <ul class="nav-links">
                 <li><a href="index.html">Home</a></li>
                 <li><a href="about.html">About</a></li>
                 <li><a href="clients.html">Clients</a></li>
                 <li><a href="contact.html" class="active">Contact</a></li>
-                <li><a href="https://www.linkedin.com/company/neotis-ltd/" target="_blank" class="linkedin-icon"><img
-                            src="images/LinkedIn.avif" alt="LinkedIn"></a></li>
+                <li><a href="https://www.linkedin.com/company/neotis-ltd/" target="_blank" rel="noopener noreferrer" class="linkedin-icon"><img
+                            src="images/LinkedIn.avif" alt="LinkedIn" width="40" height="40"></a></li>
             </ul>
         </div>
     </nav>
 
-    <section class="contact-split-section">
-        <div class="contact-left-col">
-            <h2>Contact Us</h2>
-            <div class="contact-info">
-                <p>Priory Park<br>
-                Bradford-on-Avon<br>
-                BA15 1QU</p>
-             </div>
-        </div>
-
-        <div class="contact-right-col">
-            <form id="contactForm" action="mailto:enquiries@neotis.co.uk" method="POST" enctype="text/plain" class="contact-form">
-                <input type="text" name="Name" placeholder="Name" autocomplete="name" required>
-                <input type="text" name="JobTitle" placeholder="Job Title" autocomplete="organization-title">
-                <input type="text" name="Company" placeholder="Company" autocomplete="organization">
-                <input type="email" name="Email" placeholder="Email" autocomplete="email" pattern="[a-zA-Z0-9._%+\-]+@[a-zA-Z0-9.\-]+\.[a-zA-Z]{2,}" title="Please enter a valid email address (e.g., user@domain.com)" required>
-                <input type="tel" name="Phone" placeholder="Phone" autocomplete="tel">
-                <input type="text" name="Subject" placeholder="Subject">
-                <textarea name="Message" placeholder="Type your message here..." rows="6" required></textarea>
-                <button type="submit" class="submit-btn">Submit</button>
-            </form>
-        </div>
-        
-        <div class="contact-map-col">
-            <div class="map-container">
-                <iframe
-                    src="https://maps.google.com/maps?q=loc:51.349813,-2.251001&t=&z=6&ie=UTF8&iwloc=&output=embed"
-                    width="100%" height="100%" style="border:0; min-height: 400px;" allowfullscreen="" loading="lazy">
-                </iframe>
+    <main>
+        <section class="contact-split-section">
+            <div class="contact-left-col">
+                <h1>Contact Us</h1>
+                <div class="contact-info">
+                    <p>Priory Park<br>
+                    Bradford-on-Avon<br>
+                    BA15 1QU</p>
+                    <p><a href="mailto:enquiries@neotis.co.uk" class="contact-email-link">enquiries@neotis.co.uk</a></p>
+                </div>
             </div>
-        </div>
-    </section>
 
-    <script>
-        document.getElementById('contactForm').addEventListener('submit', function(e) {
-            e.preventDefault();
-            
-            const formData = new FormData(this);
-            const name = formData.get('Name') || '';
-            const jobTitle = formData.get('JobTitle') || '';
-            const company = formData.get('Company') || '';
-            const email = formData.get('Email') || '';
-            const phone = formData.get('Phone') || '';
-            const subject = formData.get('Subject') || 'Contact Form Submission';
-            const message = formData.get('Message') || '';
+            <div class="contact-right-col">
+                <form id="contactForm" action="mailto:enquiries@neotis.co.uk" method="POST" enctype="text/plain" class="contact-form">
+                    <input type="text" name="Name" placeholder="Name" aria-label="Name" autocomplete="name" required>
+                    <input type="text" name="JobTitle" placeholder="Job Title" aria-label="Job Title" autocomplete="organization-title">
+                    <input type="text" name="Company" placeholder="Company" aria-label="Company" autocomplete="organization">
+                    <input type="email" name="Email" placeholder="Email" aria-label="Email" autocomplete="email" pattern="[a-zA-Z0-9._%+\-]+@[a-zA-Z0-9.\-]+\.[a-zA-Z]{2,}" title="Please enter a valid email address (e.g., user@domain.com)" required>
+                    <input type="tel" name="Phone" placeholder="Phone" aria-label="Phone" autocomplete="tel">
+                    <input type="text" name="Subject" placeholder="Subject" aria-label="Subject">
+                    <textarea name="Message" placeholder="Type your message here..." aria-label="Message" rows="6" required></textarea>
+                    <button type="submit" class="submit-btn">Submit</button>
+                </form>
+            </div>
 
-            const bodyParts = [message, ""];
-            if (name) bodyParts.push(name);
-            if (jobTitle) bodyParts.push(jobTitle);
-            if (company) bodyParts.push(company);
-            if (email) bodyParts.push(email);
-            if (phone) bodyParts.push(phone);
+            <div class="contact-map-col">
+                <div class="map-container">
+                    <iframe
+                        title="Location map for Neotis Ltd, Bradford-on-Avon"
+                        src="https://maps.google.com/maps?q=loc:51.349813,-2.251001&t=&z=6&ie=UTF8&iwloc=&output=embed"
+                        width="100%" height="100%" allowfullscreen="" loading="lazy">
+                    </iframe>
+                </div>
+            </div>
+        </section>
+    </main>
 
-            const bodyString = bodyParts.join('\n');
-            
-            const mailtoLink = `mailto:enquiries@neotis.co.uk?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(bodyString)}`;
-            window.location.href = mailtoLink;
-        });
-    </script>
+    <script src="js/site.js" defer></script>
 </body>
 
 </html>
