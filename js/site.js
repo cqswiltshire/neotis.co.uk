@@ -5,27 +5,48 @@ if (yearEl) {
 
 const contactForm = document.getElementById('contactForm');
 if (contactForm) {
-    contactForm.addEventListener('submit', function (e) {
+    const submitBtn = contactForm.querySelector('.submit-btn');
+    const statusEl = document.getElementById('formStatus');
+
+    contactForm.addEventListener('submit', async function (e) {
         e.preventDefault();
 
-        const formData = new FormData(this);
-        const name = formData.get('Name') || '';
-        const jobTitle = formData.get('JobTitle') || '';
-        const company = formData.get('Company') || '';
-        const email = formData.get('Email') || '';
-        const phone = formData.get('Phone') || '';
-        const subject = formData.get('Subject') || 'Contact Form Submission';
-        const message = formData.get('Message') || '';
+        if (submitBtn) {
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Sending...';
+        }
+        if (statusEl) {
+            statusEl.textContent = '';
+            statusEl.className = 'form-status';
+        }
 
-        const bodyParts = [message, ''];
-        if (name) bodyParts.push(name);
-        if (jobTitle) bodyParts.push(jobTitle);
-        if (company) bodyParts.push(company);
-        if (email) bodyParts.push(email);
-        if (phone) bodyParts.push(phone);
+        try {
+            const formData = new FormData(contactForm);
+            const response = await fetch('/', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                body: new URLSearchParams(formData).toString()
+            });
 
-        const bodyString = bodyParts.join('\n');
-        const mailtoLink = `mailto:enquiries@neotis.co.uk?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(bodyString)}`;
-        window.location.href = mailtoLink;
+            if (!response.ok) {
+                throw new Error('Form submission failed');
+            }
+
+            contactForm.reset();
+            if (statusEl) {
+                statusEl.textContent = "Thank you — your message has been sent. We'll be in touch shortly.";
+                statusEl.classList.add('form-status--success');
+            }
+        } catch (err) {
+            if (statusEl) {
+                statusEl.textContent = 'Sorry, there was a problem sending your message. Please try again.';
+                statusEl.classList.add('form-status--error');
+            }
+        } finally {
+            if (submitBtn) {
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'Submit';
+            }
+        }
     });
 }

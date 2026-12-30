@@ -41,12 +41,15 @@
                     <p>Priory Park<br>
                     Bradford-on-Avon<br>
                     BA15 1QU</p>
-                    <p><a href="mailto:enquiries@neotis.co.uk" class="contact-email-link">enquiries@neotis.co.uk</a></p>
                 </div>
             </div>
 
             <div class="contact-right-col">
-                <form id="contactForm" action="mailto:enquiries@neotis.co.uk" method="POST" enctype="text/plain" class="contact-form">
+                <form id="contactForm" name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" class="contact-form">
+                    <input type="hidden" name="form-name" value="contact">
+                    <p class="visually-hidden">
+                        <label>Don't fill this out: <input name="bot-field"></label>
+                    </p>
                     <input type="text" name="Name" placeholder="Name" aria-label="Name" autocomplete="name" required>
                     <input type="text" name="JobTitle" placeholder="Job Title" aria-label="Job Title" autocomplete="organization-title">
                     <input type="text" name="Company" placeholder="Company" aria-label="Company" autocomplete="organization">
@@ -55,6 +58,7 @@
                     <input type="text" name="Subject" placeholder="Subject" aria-label="Subject">
                     <textarea name="Message" placeholder="Type your message here..." aria-label="Message" rows="6" required></textarea>
                     <button type="submit" class="submit-btn">Submit</button>
+                    <p id="formStatus" class="form-status" role="status" aria-live="polite"></p>
                 </form>
             </div>
 

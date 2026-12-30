@@ -712,6 +712,37 @@ main {
     background-color: #eee;
 }
 
+.submit-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+.form-status {
+    margin-top: 0.5rem;
+    font-size: 0.95rem;
+    min-height: 1.4em;
+}
+
+.form-status--success {
+    color: #b7f0d8;
+}
+
+.form-status--error {
+    color: #ffb8b8;
+}
+
 .map-section {
     display: none;
 }
